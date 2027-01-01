@@ -1,116 +1,805 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BasicsHub — Master English, All Subjects & Child Development Online</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThinkNeev | Laying Strong Foundations for Bright Minds</title>
+  <style>
+    /* ================= CSS VARIABLES & RESET ================= */
+    :root {
+      --primary: #1e3a8a;       /* Deep Navy */
+      --primary-light: #3b82f6; /* Bright Blue */
+      --accent: #f59e0b;        /* Warm Amber */
+      --accent-hover: #d97706;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
 
-  <!-- 1. Navbar yahan load hoga -->
-  <div id="navbar-placeholder"></div>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-  <!-- 2. Header (Rising Entrance on Page Open) -->
-  <header class="header">
-    <div class="header-inner">
-      <span class="header-badge rise-item rise-1">Language • Core Subjects • Young Minds</span>
-      <h1 class="rise-item rise-2">Master English First — <span>Unlock Every Subject</span> &amp; Nurture Child Development</h1>
-      <p class="rise-item rise-3">
-        English is more than a subject—it is the key to understanding <strong>Maths, Science, Social Studies</strong>, and real-world communication. Start from scratch online to build crystal-clear fundamentals, reading confidence, and strong early cognitive growth.
-      </p>
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
 
-      <div class="header-actions rise-item rise-4">
-        <a href="#pillars" class="btn icon-text">
-          Start Learning From Scratch
-          <svg viewBox="0 0 24 24" class="icon"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-        <a href="#" class="btn-fee icon-text">
-          <svg viewBox="0 0 24 24" class="icon"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          Pay Course Fees Online
-        </a>
-      </div>
+    ul {
+      list-style: none;
+    }
 
-      <div class="trust-bar rise-item rise-5">
-        <div class="trust-item"><strong>Zero-to-Hero</strong><span>Step-by-Step Clarity</span></div>
-        <div class="trust-divider"></div>
-        <div class="trust-item"><strong>English + All Subjects</strong><span>Concept-Based Learning</span></div>
-        <div class="trust-divider"></div>
-        <div class="trust-item"><strong>100% Online</strong><span>Learn From Anywhere</span></div>
-      </div>
-    </div>
-  </header>
+    /* ================= SLIDING ANNOUNCEMENT BAR ================= */
+    .top-ticker {
+      background: var(--primary);
+      color: var(--white);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
 
-  <!-- 3. Main Content -->
-  <main class="content">
-    <section id="pillars">
-      <span class="section-tag" data-reveal>Our 3 Core Pillars</span>
-      <h2 data-reveal data-delay="100">One Strong Foundation for Every Subject &amp; Stage</h2>
-      <p class="section-sub" data-reveal data-delay="180">
-        When a learner understands English clearly, every textbook becomes easier. Combine language mastery with core subject basics and smart child development practices.
-      </p>
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 22s linear infinite;
+    }
 
-      <div class="cards">
-        <div class="card" data-reveal data-delay="100">
-          <div class="card-icon blue">
-            <svg viewBox="0 0 24 24" class="icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </div>
-          <h3>1. English: The Key to All Subjects</h3>
-          <p>
-            Build reading comprehension, vocabulary, tenses, and sentence clarity from zero so students can easily understand word problems in Maths, concepts in Science, and answers in every subject.
-          </p>
-        </div>
+    .top-ticker:hover .ticker-text {
+      animation-play-state: paused;
+    }
 
-        <div class="card" data-reveal data-delay="220">
-          <div class="card-icon indigo">
-            <svg viewBox="0 0 24 24" class="icon"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <h3>2. Core Subjects From Scratch</h3>
-          <p>
-            Connect simple English explanations with fundamental Maths, General Science, and everyday logic—removing rote memorization and building genuine conceptual understanding.
-          </p>
-        </div>
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
 
-        <div class="card" id="development" data-reveal data-delay="340">
-          <div class="card-icon amber">
-            <svg viewBox="0 0 24 24" class="icon"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg>
-          </div>
-          <h3>3. Child Development &amp; Mind Growth</h3>
-          <p>
-            Nurture curiosity, critical thinking, communication habits, and learning confidence in growing children through structured, stress-free online guidance and foundational activities.
-          </p>
-        </div>
-      </div>
-    </section>
+    /* ================= HEADER & NAVIGATION (MOBILE FIRST) ================= */
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
 
-    <section class="reviews-section" id="reviews">
-      <span class="section-tag" data-reveal>Parent &amp; Student Feedback</span>
-      <h2 data-reveal data-delay="100">Trusted by Growing Learners &amp; Parents</h2>
-      <div class="cards" style="margin-top: 28px;">
-        <div class="review-card" data-reveal data-delay="100">
-          <div class="stars">★★★★★</div>
-          <p>"Once my son's English basics improved, his fear of Maths word problems and Science chapters disappeared completely!"</p>
-          <div class="reviewer">Priya Sharma <span>Parent of Class 6 Student</span></div>
-        </div>
-        <div class="review-card" data-reveal data-delay="220">
-          <div class="stars">★★★★★</div>
-          <p>"Everything is explained from zero in very simple words. Even tough grammar and basic maths feel easy now."</p>
-          <div class="reviewer">Rahul Verma <span>Beginner Learner</span></div>
-        </div>
-        <div class="review-card" data-reveal data-delay="340">
-          <div class="stars">★★★★★</div>
-          <p>"The child development activities helped my daughter become more confident in speaking and asking questions."</p>
-          <div class="reviewer">Anjali Rawat <span>Parent of 8-Year-Old</span></div>
-        </div>
-      </div>
-    </section>
-  </main>
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
 
-  <!-- 4. Footer yahan load hoga -->
-  <div id="footer-placeholder"></div>
+    /* Brand & Rotating Logo */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
 
-  <!-- Common Navbar, Footer & Transitions Script -->
-  <script src="layout.js"></script>
-</body>
-</html>
+    .rotating-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+      animation: spinLogo 10s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinLogo {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .brand-info h1 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-info span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: block;
+      background: none;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Nav Links Wrapper */
+    .nav-menu {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .nav-menu.active {
+      display: flex;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      border-radius: 6px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-link:hover, .nav-link.active-link {
+      background: #eff6ff;
+      color: var(--primary-light);
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      flex-direction: column;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 6px;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-item {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    /* Header Right Actions */
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .phone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-buy {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    /* Desktop Header Overrides */
+    @media (min-width: 992px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        border-top: none;
+        padding-top: 0;
+        margin-top: 0;
+        gap: 24px;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .dropdown:hover .dropdown-menu {
+        display: flex;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 210px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        margin-top: 8px;
+        z-index: 100;
+      }
+
+      .header-actions {
+        flex-direction: row;
+        align-items: center;
+        padding-top: 0;
+        gap: 14px;
+      }
+    }
+
+    /* ================= MAIN CONTENT & SPA PAGES ================= */
+    main {
+      flex: 1;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active-page {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: var(--white);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 768px) {
+      .hero h2 { font-size: 2.8rem; }
+    }
+
+    /* Cards & Grids */
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: #eff6ff;
+      color: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Contact Form & Policy Layout */
+    .form-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .policy-box {
+      background: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+box-shadow: var(--shadow);
+max-width: 850px;
+margin: 0 auto;
+}
+.policy-box h4 {
+color: var(--primary);
+margin: 20px 0 8px;
+}
+/* =
+/* ================= FOOTER ================= */
+footer {
+background: #0f172a;
+color: #cbd5e1;
+padding: 50px 20px 24px;
+margin-top: 60px;
+}
+.footer-grid {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr;
+gap: 32px;
+padding-bottom: 36px;
+border-bottom: 1px solid #1e293b;
+}
+@media (min-width: 768px) {
+.footer-grid {
+grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+}
+}
+.footer-col h4 {
+color: var(--white);
+font-size: 1.1rem;
+margin-bottom: 16px;
+}
+.footer-links li {
+margin-bottom: 10px;
+}
+.footer-links a {
+color: #94a3b8;
+font-size: 0.95rem;
+transition: var(--transition);
+cursor: pointer;
+}
+.footer-links a:hover {
+color: var(--white);
+padding-left: 4px;
+}
+.footer-phone {
+display: block;
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--accent);
+margin-bottom: 16px;
+}
+.btn-fee {
+background: #10b981;
+color: var(--white);
+width: 100%;
+}
+.btn-fee:hover {
+background: #059669;
+}
+.footer-bottom {
+text-align: center;
+padding-top: 20px;
+font-size: 0.85rem;
+color: #64748b;
+}
+/* ================= MODAL (BUY / PAY FEE) ================= */
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(15, 23, 42, 0.65);
+z-index: 2000;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.modal-overlay.open {
+display: flex;
+}
+.modal-card {
+background: var(--white);
+padding: 28px;
+border-radius: var(--radius);
+max-width: 440px;
+width: 100%;
+position: relative;
+box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.close-modal {
+position: absolute;
+top: 14px;
+right: 16px;
+background: none;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--text-muted);
+}
+</style>
+🌟 Admissions Open for 2027 Batch! | 🧠 Holistic Child Development & Cognitive Skill Programs | 📞 Call Us Now for a Free Counseling Session | 🎓 Interactive Tutorials Available Online!
+
+TN
+
+ThinkNeev
+Strong Roots, Brighter Futures
+
+☰
+• Home
+• Courses
+• Pages
+• 
+	• Early Childhood Milestones
+	• Logical Thinking & Puzzles
+	• Creative Storytelling
+	• Parenting & Mindful Guidance
+• Contact Us
+📞 +91 98765 43210
+Buy Now
+
+
+
+Nurturing Young Minds with Purpose & Curiosity
+At ThinkNeev, we build the foundational pillars ("Neev") of child development—combining cognitive science, emotional intelligence, and joyful learning.
+Explore Programs
+Book Free Demo
+
+
+Core Pillars of Child Development
+Research-backed modules designed for children aged 3 to 14 to unlock their natural potential.
+🧠
+Ages 3–6
+Early Cognitive Foundation
+Sensory play, pattern recognition, and language immersion activities that stimulate neural growth during critical early years.
+Learn more →
+💡
+Ages 7–10
+Critical Thinking & Logic
+Hands-on problem solving, foundational math concepts, and curiosity-driven science experiments beyond rote memorization.
+Learn more →
+🤝
+Ages 11–14
+Emotional & Social Intelligence
+Confidence building, public speaking, empathy workshops, and leadership habits to prepare adolescents for real-world challenges.
+Learn more →
+
+
+Our Structured Courses
+Interactive live & self-paced programs crafted by child psychologists and educators.
+Foundation Level
+Little Explorers Program
+Focuses on motor skills, phonics, emotional expression, and creative arts for preschoolers.
+Duration: 3 Months | Fee: ₹4,999
+Buy Course
+Intermediate Level
+Young Thinkers Lab
+Mental math, logical puzzles, creative writing, and scientific curiosity workshops.
+Duration: 6 Months | Fee: ₹8,499
+Buy Course
+Advanced Level
+Future Leaders Bootcamp
+Communication mastery, financial literacy for kids, teamwork, and mindfulness habits.
+Duration: 6 Months | Fee: ₹9,999
+Buy Course
+
+
+About ThinkNeev & Our Methodology
+Why thousands of parents trust ThinkNeev with their child's foundational years.
+Our Philosophy: Why "Neev"?
+In Hindi, "Neev" means foundation. Just like a tall building requires a deep and sturdy base, a child's lifelong success depends on strong cognitive, emotional, and ethical roots built early in life.
+Small Batch Sizes & Personal Mentorship
+We maintain a strict 1:8 mentor-to-student ratio so every child receives individualized attention, feedback, and encouragement without academic pressure.
+Parent Partnership Reports
+Parents receive monthly developmental milestone trackers and actionable home activities to reinforce learning together.
+Free Learning Tutorials
+Bite-sized guides and activity sheets for parents and young learners.
+📘
+Early Childhood Milestones
+A parent's guide to speech, motor, and social milestones from ages 2 to 6 with home games.
+Start Tutorial
+
+
+🧩
+Logical Thinking & Puzzles
+15 screen-free brain teasers that improve memory, focus, and spatial reasoning in kids.
+Start Tutorial
+
+
+🎨
+Creative Storytelling
+How to use bedtime stories to build vocabulary, imagination, and moral reasoning.
+Start Tutorial
+
+
+Contact ThinkNeev
+Have questions about your child's learning path? Reach out to our academic counselors.
+Parent's Full Name
+Phone Number
+Child's Age Group
+3 – 6 Years (Early Foundation)
+7 – 10 Years (Primary Explorers)
+11 – 14 Years (Young Leaders)
+
+
+Your Message
+Send Message
+
+
+Terms & Conditions
+Welcome to ThinkNeev. By accessing our courses and tutorials, you agree to the following terms:
+1. Enrollment & Access
+Course access is granted to individual registered students. Sharing login credentials or recorded materials publicly is prohibited.
+2. Code of Conduct
+We foster a safe, respectful, and encouraging learning environment for all children and mentors during live sessions.
+3. Intellectual Property
+All worksheets, curriculum designs, and tutorial videos remain the exclusive intellectual property of ThinkNeev.
+Refund & Cancellation Policy
+At ThinkNeev, your child's satisfaction and learning experience come first.
+1. 7-Day No-Questions-Asked Refund
+If you are not satisfied within the first 7 days of enrollment (up to 2 attended sessions), you are eligible for a 100% full refund.
+2. Processing Timeline
+Approved refunds are credited back to the original payment method within 5–7 business days.
+3. Batch Rescheduling
+Parents may request a one-time batch timing change free of cost depending on seat availability.
+ThinkNeev
+Strong Roots, Brighter Futures. Empowering children with cognitive, creative, and emotional skills for tomorrow.
+Important Links
+• Home
+• Contact Us
+• Terms & Conditions
+• Refund Policy
+Tutorial Links
+• Child Milestones
+• Brain Puzzles
+• Storytelling Guides
+• Parenting Tips
+Admissions & Fee Desk
+Need help? Call us directly:
+📞 +91 98765 43210
+💳 Pay Fee Online
+
+© 2027 ThinkNeev Education. All Rights Reserved.
+
+×
+Complete Enrollment
+Enter student details below to proceed securely.
+Student Name
+Parent Mobile Number
+Amount (INR)
+Proceed to Pay
+
+<script>
+// Mobile Menu Toggle
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+menuToggle.addEventListener('click', () => {
+navMenu.classList.toggle('active');
+});
+// Mobile Dropdown Toggle
+function toggleDropdown(event) {
+event.stopPropagation();
+document.getElementById('tutorialDropdown').classList.toggle('open');
+}
+// Close dropdown when clicking outside
+document.addEventListener('click', () => {
+document.getElementById('tutorialDropdown').classList.remove('open');
+});
+// Single Page Application (SPA) Navigation Function
+function navigateTo(pageId, subTitle = null) {
+// Hide all pages
+document.querySelectorAll('.page-section').forEach(section => {
+section.classList.remove('active-page');
+});
+// Show selected page
+const targetPage = document.getElementById('page-' + pageId);
+if (targetPage) {
+targetPage.classList.add('active-page');
+}
+// Update dynamic heading if a specific tutorial was clicked
+if (pageId === 'tutorials' && subTitle) {
+document.getElementById('tutorialHeading').textContent = 'Tutorial: ' + subTitle;
+} else if (pageId === 'tutorials') {
+document.getElementById('tutorialHeading').textContent = 'Free Learning Tutorials';
+}
+// Update active link highlight in header
+document.querySelectorAll('.nav-link').forEach(link => {
+link.classList.remove('active-link');
+if (link.getAttribute('data-page') === pageId) {
+link.classList.add('active-link');
+}
+});
+// Close mobile nav & dropdown after click
+navMenu.classList.remove('active');
+document.getElementById('tutorialDropdown').classList.remove('open');
+// Smooth scroll to top
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+// Modal Controls (Buy Now & Pay Fee)
+function openModal(title) {
+document.getElementById('modalTitle').textContent = title;
+document.getElementById('actionModal').classList.add('open');
+}
+function closeModal() {
+document.getElementById('actionModal').classList.remove('open');
+}
+// Form Handlers
+function handleContactSubmit(e) {
+e.preventDefault();
+alert('Thank you for contacting ThinkNeev! Our child development counselor will call you shortly.');
+e.target.reset();
+}
+function handlePaymentSubmit(e) {
+e.preventDefault();
+alert('Redirecting to secure payment gateway...');
+closeModal();
+}
+</script>
+
+
