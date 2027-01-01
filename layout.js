@@ -62,3 +62,54 @@ e.preventDefault();
 alert('Redirecting to secure payment gateway...');
 closeModal();
 }
+
+
+  // Chat Window Open/Close karne ka function
+  function toggleChat() {
+    const chatBox = document.getElementById("chat-container");
+    if (chatBox.style.display === "none" || chatBox.style.display === "") {
+      chatBox.style.display = "flex";
+    } else {
+      chatBox.style.display = "none";
+    }
+  }
+
+  // Sawal aur Jawab yahan set karein
+  const responses = {
+    "hi": "Hello! Kaise hain aap?",
+    "hello": "Namaste! Bataiye kya madad chahiye?",
+    "price": "Hamare plans ₹499 se shuru hote hain.",
+    "contact": "Aap humein contact@example.com par email kar sakte hain.",
+    "timing": "Hum subah 9 baje se shaam 6 baje tak available hain."
+  };
+
+  function sendMessage() {
+    const inputField = document.getElementById("user-input");
+    const userText = inputField.value.trim();
+    if (!userText) return;
+
+    addMessage(userText, "user");
+    inputField.value = "";
+
+    const lowerText = userText.toLowerCase();
+    let botReply = "Maaf kijiye, mujhe yeh samajh nahi aaya. Kripya 'price', 'contact', ya 'timing' ke baare mein puchein.";
+
+    for (let key in responses) {
+      if (lowerText.includes(key)) {
+        botReply = responses[key];
+        break;
+      }
+    }
+
+    setTimeout(() => addMessage(botReply, "bot"), 400);
+  }
+
+  function addMessage(text, sender) {
+    const chatBox = document.getElementById("chat-box");
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "msg " + sender;
+    msgDiv.innerText = text;
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+//End of chat box
