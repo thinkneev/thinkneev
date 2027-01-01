@@ -76,11 +76,34 @@ closeModal();
 
   // Sawal aur Jawab yahan set karein
   const responses = {
-    "hi": "Hello! Kaise hain aap?",
-    "hello": "Namaste! Bataiye kya madad chahiye?",
-    "price": "Hamare plans ₹499 se shuru hote hain.",
-    "contact": "Aap humein contact@example.com par email kar sakte hain.",
-    "timing": "Hum subah 9 baje se shaam 6 baje tak available hain."
+"hi": "Hello! How can I help you today? / Namaste! Main aapki kya madad kar sakta hoon?",
+"hello": "Hello! Welcome to our website. / Namaste! Hamari website par aapka swagat hai.",
+"namaste": "Namaste! Main aapki kya sahayata kar sakta hoon?",
+"how are you": "I am doing great! How can I assist you?",
+"kaise ho": "Main bilkul badhiya hoon! Bataiye aapki kya madad karoon?",
+"services": "We provide [your service/product]. Visit our Services page for more details.",
+"kya karte ho": "Hum [apni service/product] provide karte hain. Zyada jaankari ke liye hamara Services page dekhein.",
+"price": "Our plans/products start from ₹[amount]. Please share your requirements for an exact quote.",
+"rate": "Hamari services ke rates ₹[amount] se shuru hote hain.",
+"cost": "The starting cost is ₹[amount].",
+"kitne ka hai": "Iski shuruati keemat ₹[amount] hai. Poori jaankari ke liye apni zaroorat batayein.",
+"timing": "We are open Monday to Saturday, from 10:00 AM to 7:00 PM.",
+"samay": "Hum Somwar se Shanivar, subah 10 baje se shaam 7 baje tak uplabdh hain.",
+"open": "Our office is open from 10 AM to 7 PM (Mon-Sat).",
+"location": "Our office is located at [your city/address].",
+"address": "Hamara address hai: [apna poora address likhein].",
+"kahan hai": "Hamara office/store [apna shehar/address likhein] mein sthit hai.",
+"contact": "You can call or WhatsApp us at [your phone number].",
+"number": "Hamara contact number hai: [apna phone number].",
+"email": "You can email us at [your email ID] / Aap humein [apni email ID] par mail kar sakte hain.",
+"delivery": "Delivery takes 3 to 5 working days after order confirmation.",
+"kab milega": "Order confirm hone ke 3 se 5 working days mein delivery ho jaati hai.",
+"payment": "We accept UPI, Debit/Credit Cards, Net Banking, and Cash on Delivery (COD).",
+"cod": "Yes, Cash on Delivery (COD) is available. / Ji haan, COD uplabdh hai.",
+"thanks": "You're welcome! Let me know if you need anything else.",
+"thank you": "You're welcome! Happy to help.",
+"dhanyawad": "Aapka swagat hai! Agar koi aur sawal ho toh zaroor poochein.",
+"bye": "Goodbye! Have a great day ahead. / Alvida! Aapka din shubh ho."
   };
 
   function sendMessage() {
