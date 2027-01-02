@@ -359,21 +359,35 @@
 
 
 <!-- Floating Chat Button -->
+<!-- Floating Chat Button -->
 <button id="chat-toggle-btn" onclick="toggleChat()" title="Chat with us">💬</button>
 
 <!-- Chat Box -->
 <div class="chat-container" id="chatContainer">
   <div class="chat-header">
     <span>ThinkNeev Support</span>
-    <button class="close-btn" onclick="toggleChat()">&times;</button>
+    <div class="chat-header-actions">
+      <button class="clear-btn" onclick="clearChat()" title="Clear Chat">🗑️</button>
+      <button class="close-btn" onclick="toggleChat()" title="Close">&times;</button>
+    </div>
   </div>
-  
+
+  <div class="chat-search-box">
+    <input
+      type="text"
+      id="chatSearchInput"
+      placeholder="Sawal search karein (e.g. fees, demo, age)..."
+      oninput="filterQuestions()"
+    />
+  </div>
+
   <div class="chat-messages" id="chatMessages">
-    <div class="message bot-msg">Namaste! 👋 Neeche diye gaye sawalon par click karke apna jawab paayein:</div>
+    <div class="message bot-msg">Namaste! 👋 Neeche diye gaye sawalon par click karein ya upar search karein:</div>
   </div>
 
   <div class="chat-questions" id="chatQuestions"></div>
 </div>
+<!-- End Of Floating Chat Box -->
 <!-- End Of Floating Chat Box -->
 
 	<script src="layout.js"></script>
