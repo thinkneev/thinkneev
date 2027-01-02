@@ -557,136 +557,15 @@ renderQuestions(faqData);
 //End of Chat Box 
 
 //Whatsapp chat box js
-    const contacts = [
-      {
-        id: 1,
-        name: "Rahul Sharma",
-        initials: "RS",
-        status: "online",
-        messages: [
-          { text: "Hey! Kaise ho?", type: "received", time: "10:15 AM" },
-          { text: "Main badhiya, tum batao?", type: "sent", time: "10:16 AM" }
-        ]
-      },
-      {
-        id: 2,
-        name: "Priya Verma",
-        initials: "PV",
-        status: "last seen today at 2:30 PM",
-        messages: [
-          { text: "Project files bhej di hain.", type: "received", time: "09:45 AM" }
-        ]
-      },
-      {
-        id: 3,
-        name: "Tech Group",
-        initials: "TG",
-        status: "Amit, Neha, You",
-        messages: [
-          { text: "Kal meeting 11 baje hai.", type: "received", time: "Yesterday" }
-        ]
-      }
-    ];
-
-    let activeChatId = 1;
-
-    const chatListEl = document.getElementById("chatList");
-    const messagesContainer = document.getElementById("messagesContainer");
-    const activeNameEl = document.getElementById("activeName");
-    const activeAvatarEl = document.getElementById("activeAvatar");
-    const activeStatusEl = document.getElementById("activeStatus");
-    const messageForm = document.getElementById("messageForm");
-    const messageInput = document.getElementById("messageInput");
-    const searchInput = document.getElementById("searchInput");
-
-    function getCurrentTime() {
-      const now = new Date();
-      return now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    function openWhatsApp() {
+        // Yahan apna 10-digit mobile number '91' ke saath likhein (jaise: 919876543210)
+        const phoneNumber = "919808412203"; 
+        
+        const defaultMessage = "Hello! Mujhe Kids Learning website se kuch seekhna / poochna hai.";
+        
+        // Dhyan dein: wa.me/ ke baad $ zaroor hona chahiye
+        const url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(defaultMessage);
+        
+        window.open(url, '_blank');
     }
-
-    function renderChatList(filter = "") {
-      chatListEl.innerHTML = "";
-      contacts
-        .filter((c) => c.name.toLowerCase().includes(filter.toLowerCase()))
-        .forEach((contact) => {
-          const lastMsg = contact.messages[contact.messages.length - 1];
-          const item = document.createElement("div");
-          item.className = `chat-item ${contact.id === activeChatId ? "active" : ""}`;
-          item.innerHTML = `
-            <div class="avatar">${contact.initials}</div>
-            <div class="chat-info">
-              <div class="chat-top">
-                <span class="chat-name">${contact.name}</span>
-                <span class="chat-time">${lastMsg ? lastMsg.time : ""}</span>
-              </div>
-              <div class="chat-preview">${lastMsg ? lastMsg.text : "No messages yet"}</div>
-            </div>
-          `;
-          item.onclick = () => selectChat(contact.id);
-          chatListEl.appendChild(item);
-        });
-    }
-
-    function renderMessages() {
-      const contact = contacts.find((c) => c.id === activeChatId);
-      activeNameEl.textContent = contact.name;
-      activeAvatarEl.textContent = contact.initials;
-      activeStatusEl.textContent = contact.status;
-
-      messagesContainer.innerHTML = "";
-      contact.messages.forEach((msg) => {
-        const msgDiv = document.createElement("div");
-        msgDiv.className = `message ${msg.type}`;
-        msgDiv.innerHTML = `
-          ${msg.text}
-          <span class="msg-time">${msg.time}</span>
-        `;
-        messagesContainer.appendChild(msgDiv);
-      });
-
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    }
-
-    function selectChat(id) {
-      activeChatId = id;
-      renderChatList(searchInput.value);
-      renderMessages();
-    }
-
-    messageForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = messageInput.value.trim();
-      if (!text) return;
-
-      const contact = contacts.find((c) => c.id === activeChatId);
-      contact.messages.push({
-        text,
-        type: "sent",
-        time: getCurrentTime()
-      });
-
-      messageInput.value = "";
-      renderMessages();
-      renderChatList(searchInput.value);
-
-      // Auto reply demo
-      setTimeout(() => {
-        contact.messages.push({
-          text: "Got it! 👍",
-          type: "received",
-          time: getCurrentTime()
-        });
-        if (activeChatId === contact.id) renderMessages();
-        renderChatList(searchInput.value);
-      }, 900);
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      renderChatList(e.target.value);
-    });
-
-    // Initial render
-    renderChatList();
-    renderMessages();
-
 //Whatsapp chat box end 
