@@ -557,15 +557,15 @@ renderQuestions(faqData);
 //End of Chat Box 
 
 //Whatsapp chat box js
-function openWhatsApp(messageText) {
-  // Apna WhatsApp number yahan daalein (India ke liye 91 ke saath)
-  const phoneNumber = "919808412203"; 
-  
-  const encodedMessage = encodeURIComponent(messageText);
-  const whatsappURL = `https://wa.me{phoneNumber}?text=${encodedMessage}`;
-  
-  // Naye tab mein WhatsApp kholega
-  window.open(whatsappURL, "_blank");
-}
+  document.getElementById("whatsappBtn").addEventListener("click", function () {
+    // Apna 10-digit mobile number country code (91) ke saath yahan dalein
+    const phoneNumber = "919808412203"; 
+    
+    // Default message jo user ko type kiya hua milega
+    const message = "Hello! Mujhe aapki website ke baare mein jaankari chahiye."; 
+    
+    const whatsappURL = `https://wa.me{phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, "_blank");
+  });
 
 //Whatsapp chat box end 
