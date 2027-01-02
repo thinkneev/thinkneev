@@ -758,7 +758,7 @@ color: var(--text-muted);
     .whatsapp-container {
         position: fixed;
         bottom: 80px;
-        right: 24px;
+        right: 22px;
         display: flex;
         align-items: center;
         cursor: pointer;
