@@ -357,8 +357,6 @@
     </div>
   </div>
 
-
-<!-- Floating Chat Button -->
 <!-- Floating Chat Button -->
 <button id="chat-toggle-btn" onclick="toggleChat()" title="Chat with us">💬</button>
 
@@ -368,6 +366,33 @@
     <span>ThinkNeev Support</span>
     <div class="chat-header-actions">
       <button class="clear-btn" onclick="clearChat()" title="Clear Chat">🗑️</button>
+
+      <!-- Whatsapp Chat code Ye code alag se add kiya hai Yhan se delete kar sakte ho --> 
+			<!-- Is div ko apne purane chat box ke andar paste karein -->
+			<div class="wa-addon-container">
+			  <p class="wa-addon-title">Sawal chunein ya WhatsApp karein:</p>
+			  
+			  <!-- Clickable Questions (Inhe click karne par seedha WhatsApp khulega) -->
+			  <div class="wa-quick-questions">
+			    <button onclick="openWhatsApp('Hello, mujhe aapki services ke baare mein jankari chahiye.')">
+			      Services ke baare mein batayein?
+			    </button>
+			    <button onclick="openWhatsApp('Aapke charges/pricing kya hain?')">
+			      Pricing / Charges kya hain?
+			    </button>
+			    <button onclick="openWhatsApp('Mujhe customer support se baat karni hai.')">
+			      Support se baat karein
+			    </button>
+			  </div>
+
+			  <!-- Direct WhatsApp Button -->
+			  <button class="wa-direct-btn" onclick="openWhatsApp('Hi! Main aapki website se aaya hun.')">
+			    💬 Chat on WhatsApp
+			  </button>
+			</div>
+
+      <!-- Whatsapp Chat code ends -->
+
       <button class="close-btn" onclick="toggleChat()" title="Close">&times;</button>
     </div>
   </div>
