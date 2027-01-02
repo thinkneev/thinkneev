@@ -357,19 +357,20 @@
   </div>
 
 <!-- Floating Chat Button -->
-<button id="chat-toggle-btn" onclick="toggleChat()">💬</button>
+<button class="chat-toggle-btn" id="chatToggleBtn">💬</button>
 
-<!-- Chat Window -->
-<div class="chat-container">
-  <div class="chat-header">Help & Support</div>
+<!-- Chat Box -->
+<div class="chat-container" id="chatContainer">
+  <div class="chat-header">
+    <span>Help & Support</span>
+    <button class="close-btn" id="closeChatBtn">&times;</button>
+  </div>
   
-  <!-- Jahan messages dikhenge -->
   <div class="chat-messages" id="chatMessages">
-    <div class="message bot-message">Namaste! Neeche diye gaye sawaalon par click karein:</div>
+    <div class="message bot-msg">Namaste! Neeche diye gaye sawalon par click karke apna jawab paayein:</div>
   </div>
 
-  <!-- Clickable Questions -->
-  <div class="question-buttons" id="questionButtons"></div>
+  <div class="questions-box" id="questionsBox"></div>
 </div>
 <!-- End Of Floating Chat Box -->
 

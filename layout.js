@@ -65,101 +65,68 @@ closeModal();
 
 
   // Chat Window Open/Close karne ka function
-  function toggleChat() {
-    const chatBox = document.getElementById("chat-container");
-    if (chatBox.style.display === "none" || chatBox.style.display === "") {
-      chatBox.style.display = "flex";
-    } else {
-      chatBox.style.display = "none";
-    }
-  }
-
-  // 1. Apne Sawal aur Jawab yahan set karein
-const faqList = [
-  {
-    question: "Aap kya services dete hain?",
-    answer: "Hum [apni service/product] provide karte hain. Zyada jaankari ke liye hamara Services page dekhein."
-  },
-  {
-    question: "Price / Rate kya hai?",
-    answer: "Hamari services ke rates ₹[amount] se shuru hote hain. Poori jaankari ke liye apni zaroorat batayein."
-  },
-  {
-    question: "Office timing kya hai?",
-    answer: "Hum Somwar se Shanivar, subah 10 baje se shaam 7 baje tak uplabdh hain."
-  },
-  {
-    question: "Aapka Address kahan hai?",
-    answer: "Hamara office/store [apna poora address likhein] mein sthit hai."
-  },
-  {
-    question: "Contact Number & Email",
-    answer: "Call/WhatsApp: [your phone number] | Email: [your email ID]"
-  },
-  {
-    question: "Delivery kitne din mein hoti hai?",
-    answer: "Order confirm hone ke 3 se 5 working days mein delivery ho jaati hai."
-  },
-  {
-    question: "Payment options aur COD?",
-    answer: "Ji haan, Cash on Delivery (COD) ke sath UPI, Cards, aur Net Banking bhi uplabdh hai."
-  }
-];
-
-// Chat box open/close karne ke liye
- // 1. Apne sawaal aur jawaab yahan add karein
   const faqData = [
     {
       question: "Aapki services kya hain?",
-      answer: "Hum web design, app development aur digital marketing ki services dete hain."
-    },
-    {
-      question: "Contact kaise karein?",
-      answer: "Aap humein contact@example.com par email kar sakte hain ya +91-9876543210 par call karein."
+      answer: "Hum Web Design, App Development aur Digital Marketing ki services dete hain."
     },
     {
       question: "Office timing kya hai?",
       answer: "Humara office Monday se Saturday, subah 10 baje se shaam 6 baje tak khula rehta hai."
     },
     {
-      question: "Pricing kitni hai?",
-      answer: "Basic website Rs. 5,000 se shuru hoti hai. Detailed quote ke liye humein call karein."
+      question: "Contact kaise karein?",
+      answer: "Aap humein contact@example.com par email kar sakte hain ya +91-9876543210 par call kar sakte hain."
+    },
+    {
+      question: "Pricing details kya hain?",
+      answer: "Basic website ₹5,000 se shuru hoti hai. Detailed quote ke liye humein call karein."
     }
   ];
 
+  const chatToggleBtn = document.getElementById("chatToggleBtn");
+  const chatContainer = document.getElementById("chatContainer");
+  const closeChatBtn = document.getElementById("closeChatBtn");
   const chatMessages = document.getElementById("chatMessages");
-  const questionButtons = document.getElementById("questionButtons");
+  const questionsBox = document.getElementById("questionsBox");
 
-  // 2. Har sawaal ke liye button banana
-  faqData.forEach((item) => {
-    const btn = document.createElement("button");
-    btn.className = "q-btn";
-    btn.innerText = item.question;
-    
-    // Jab user button par click kare
-    btn.onclick = () => handleQuestionClick(item.question, item.answer);
-    
-    questionButtons.appendChild(btn);
+  // Chat Box Open/Close karne ka logic
+  chatToggleBtn.addEventListener("click", () => {
+    chatContainer.classList.toggle("active");
   });
 
-  // 3. Click hone par message dikhane ka function
-  function handleQuestionClick(question, answer) {
-    // User ka sawaal chat mein add karein
-    addMessage(question, "user-message");
+  // Header ke 'X' button se band karne ka logic
+  closeChatBtn.addEventListener("click", () => {
+    chatContainer.classList.remove("active");
+  });
 
-    // Thode delay ke baad Bot ka jawaal dikhayein (asli chat jaisa feel dene ke liye)
+  // Questions load karne ka function
+  function loadQuestions() {
+    faqData.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.classList.add("q-btn");
+      btn.innerText = item.question;
+      btn.onclick = () => handleQuestionClick(item.question, item.answer);
+      questionsBox.appendChild(btn);
+    });
+  }
+
+  // Question click hone par jawab dikhane ka function
+  function handleQuestionClick(question, answer) {
+    const userDiv = document.createElement("div");
+    userDiv.classList.add("message", "user-msg");
+    userDiv.innerText = question;
+    chatMessages.appendChild(userDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
     setTimeout(() => {
-      addMessage(answer, "bot-message");
+      const botDiv = document.createElement("div");
+      botDiv.classList.add("message", "bot-msg");
+      botDiv.innerText = answer;
+      chatMessages.appendChild(botDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     }, 400);
   }
 
-  function addMessage(text, className) {
-    const msgDiv = document.createElement("div");
-    msgDiv.className = `message ${className}`;
-    msgDiv.innerText = text;
-    chatMessages.appendChild(msgDiv);
-
-    // Chat ko automatically neeche scroll karein
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
+  loadQuestions();
   //End of Chat Box 

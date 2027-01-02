@@ -580,31 +580,78 @@ color: var(--text-muted);
 
   /* Chat Box: Bottom-Right Floating Button */
   /* Chatbox ka design */
+  /* Floating Chat Open Button */
+  .chat-toggle-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: transform 0.2s;
+  }
+
+  .chat-toggle-btn:hover {
+    transform: scale(1.05);
+  }
+
+  /* Chat Box Container (Default Hidden) */
   .chat-container {
     width: 320px;
     border: 1px solid #ccc;
     border-radius: 10px;
-    font-family: Arial, sans-serif;
     overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    background: #fff;
+    display: none; /* Shuru mein band rahega */
+    flex-direction: column;
+    z-index: 1000;
   }
 
+  /* Jab 'active' class lagegi tab dikhega */
+  .chat-container.active {
+    display: flex;
+  }
+
+  /* Chat Header */
   .chat-header {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
-    padding: 12px;
+    padding: 12px 15px;
     font-weight: bold;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  /* Messages Area */
   .chat-messages {
-    height: 250px;
+    height: 240px;
     padding: 10px;
     overflow-y: auto;
-    background-color: #f9f9f9;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    background: #f9f9f9;
   }
 
   .message {
@@ -615,42 +662,47 @@ color: var(--text-muted);
     line-height: 1.4;
   }
 
-  .bot-message {
-    background-color: #e9ecef;
-    color: #333;
+  .bot-msg {
+    background: #e1f0ff;
+    color: #000;
     align-self: flex-start;
+    border-bottom-left-radius: 2px;
   }
 
-  .user-message {
-    background-color: #007bff;
+  .user-msg {
+    background: #007bff;
     color: white;
     align-self: flex-end;
+    border-bottom-right-radius: 2px;
   }
 
-  /* Clickable Questions ka area */
-  .question-buttons {
+  /* Questions Buttons Area */
+  .questions-box {
     padding: 10px;
-    background-color: #fff;
+    background: #fff;
     border-top: 1px solid #eee;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
   }
 
   .q-btn {
-    background-color: #f0f7ff;
-    color: #007bff;
-    border: 1px solid #007bff;
-    border-radius: 15px;
-    padding: 6px 12px;
-    font-size: 12px;
+    background: #f1f3f5;
+    border: 1px solid #d0d7de;
+    border-radius: 20px;
+    padding: 8px 12px;
+    text-align: left;
     cursor: pointer;
+    font-size: 13px;
+    color: #333;
     transition: 0.2s;
   }
 
   .q-btn:hover {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
+    border-color: #007bff;
   }
-
 /* End of chat box */
