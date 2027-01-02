@@ -64,102 +64,61 @@ closeModal();
 }
 
 
-  // Chat Window Open/Close karne ka function
-  function toggleChat() {
-    const chatBox = document.getElementById("chat-container");
-    if (chatBox.style.display === "none" || chatBox.style.display === "") {
-      chatBox.style.display = "flex";
-    } else {
-      chatBox.style.display = "none";
-    }
-  }
-
-  // 1. Apne Sawal aur Jawab yahan set karein
-const faqList = [
-  {
-    question: "Aap kya services dete hain?",
-    answer: "Hum [apni service/product] provide karte hain. Zyada jaankari ke liye hamara Services page dekhein."
-  },
-  {
-    question: "Price / Rate kya hai?",
-    answer: "Hamari services ke rates ₹[amount] se shuru hote hain. Poori jaankari ke liye apni zaroorat batayein."
-  },
-  {
-    question: "Office timing kya hai?",
-    answer: "Hum Somwar se Shanivar, subah 10 baje se shaam 7 baje tak uplabdh hain."
-  },
-  {
-    question: "Aapka Address kahan hai?",
-    answer: "Hamara office/store [apna poora address likhein] mein sthit hai."
-  },
-  {
-    question: "Contact Number & Email",
-    answer: "Call/WhatsApp: [your phone number] | Email: [your email ID]"
-  },
-  {
-    question: "Delivery kitne din mein hoti hai?",
-    answer: "Order confirm hone ke 3 se 5 working days mein delivery ho jaati hai."
-  },
-  {
-    question: "Payment options aur COD?",
-    answer: "Ji haan, Cash on Delivery (COD) ke sath UPI, Cards, aur Net Banking bhi uplabdh hai."
-  }
-];
-
-// Chat box open/close karne ke liye
- // 1. Apne sawaal aur jawaab yahan add karein
+  // Chat Box Window Open/Close karne ka function
+  // 1. Apne Sawal aur Jawab yahan likhein
   const faqData = [
     {
       question: "Aapki services kya hain?",
-      answer: "Hum web design, app development aur digital marketing ki services dete hain."
+      answer: "Hum Web Design, Development aur SEO services provide karte hain."
     },
     {
-      question: "Contact kaise karein?",
-      answer: "Aap humein contact@example.com par email kar sakte hain ya +91-9876543210 par call karein."
-    },
-    {
-      question: "Office timing kya hai?",
+      question: "Timing kya hai?",
       answer: "Humara office Monday se Saturday, subah 10 baje se shaam 6 baje tak khula rehta hai."
     },
     {
-      question: "Pricing kitni hai?",
-      answer: "Basic website Rs. 5,000 se shuru hoti hai. Detailed quote ke liye humein call karein."
+      question: "Contact kaise karein?",
+      answer: "Aap hume support@example.com par email kar sakte hain ya +91-9876543210 par call karein."
+    },
+    {
+      question: "Pricing kya hai?",
+      answer: "Basic website ₹5,000 se shuru hoti hai. Details ke liye contact karein."
     }
   ];
 
   const chatMessages = document.getElementById("chatMessages");
-  const questionButtons = document.getElementById("questionButtons");
+  const chatQuestions = document.getElementById("chatQuestions");
 
-  // 2. Har sawaal ke liye button banana
+  // 2. Page load hote hi saare questions ke buttons bana dein
   faqData.forEach((item) => {
     const btn = document.createElement("button");
-    btn.className = "q-btn";
+    btn.classList.add("q-btn");
     btn.innerText = item.question;
     
-    // Jab user button par click kare
+    // Click karne par kya hoga
     btn.onclick = () => handleQuestionClick(item.question, item.answer);
     
-    questionButtons.appendChild(btn);
+    chatQuestions.appendChild(btn);
   });
 
-  // 3. Click hone par message dikhane ka function
+  // 3. Click handle karne ka function
   function handleQuestionClick(question, answer) {
-    // User ka sawaal chat mein add karein
-    addMessage(question, "user-message");
+    // User ka sawal screen par dikhayein
+    addMessage(question, "user-msg");
 
-    // Thode delay ke baad Bot ka jawaal dikhayein (asli chat jaisa feel dene ke liye)
+    // Thoda delay dekar Bot ka jawab dikhayein (asli chat jaisa feel dene ke liye)
     setTimeout(() => {
-      addMessage(answer, "bot-message");
+      addMessage(answer, "bot-msg");
     }, 400);
   }
 
+  // Message add karne aur auto-scroll karne ka function
   function addMessage(text, className) {
     const msgDiv = document.createElement("div");
-    msgDiv.className = `message ${className}`;
+    msgDiv.classList.add("message", className);
     msgDiv.innerText = text;
     chatMessages.appendChild(msgDiv);
 
-    // Chat ko automatically neeche scroll karein
+    // Chat ko niche scroll karein taaki naya message dikhe
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
   //End of Chat Box 

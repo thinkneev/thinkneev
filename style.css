@@ -587,24 +587,30 @@ color: var(--text-muted);
     font-family: Arial, sans-serif;
     overflow: hidden;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #fff;
   }
 
+  /* Header */
   .chat-header {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
     padding: 12px;
     font-weight: bold;
     text-align: center;
   }
 
+  /* Messages Area */
   .chat-messages {
     height: 250px;
     padding: 10px;
     overflow-y: auto;
-    background-color: #f9f9f9;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    background: #f9f9f9;
   }
 
   .message {
@@ -615,30 +621,30 @@ color: var(--text-muted);
     line-height: 1.4;
   }
 
-  .bot-message {
-    background-color: #e9ecef;
+  .bot-msg {
+    background: #e9ecef;
     color: #333;
     align-self: flex-start;
   }
 
-  .user-message {
-    background-color: #007bff;
+  .user-msg {
+    background: #007bff;
     color: white;
     align-self: flex-end;
   }
 
-  /* Clickable Questions ka area */
-  .question-buttons {
+  /* Questions Buttons Area */
+  .chat-questions {
     padding: 10px;
-    background-color: #fff;
     border-top: 1px solid #eee;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    background: #fff;
   }
 
   .q-btn {
-    background-color: #f0f7ff;
+    background: #f1f8ff;
     color: #007bff;
     border: 1px solid #007bff;
     border-radius: 15px;
@@ -649,8 +655,7 @@ color: var(--text-muted);
   }
 
   .q-btn:hover {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
   }
-
 /* End of chat box */
