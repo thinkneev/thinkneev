@@ -579,83 +579,134 @@ color: var(--text-muted);
 
 
   /* Chat Box: Bottom-Right Floating Button */
-  /* Chatbox ka design */
-  .chat-container {
-    width: 320px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: #fff;
-  }
+/* Floating Chat Icon (Bottom Right) */
+#chat-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #007bff;
+  color: white;
+  font-size: 28px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
 
-  /* Header */
-  .chat-header {
-    background: #007bff;
-    color: white;
-    padding: 12px;
-    font-weight: bold;
-    text-align: center;
-  }
+#chat-toggle-btn:hover {
+  transform: scale(1.08);
+  background: #0056b3;
+}
 
-  /* Messages Area */
-  .chat-messages {
-    height: 250px;
-    padding: 10px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: #f9f9f9;
-  }
+/* Chatbox ka design */
+.chat-container {
+  width: 330px;
+  max-width: 90vw;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  bottom: 90px; /* Icon ke theek upar khulega */
+  right: 20px;
+  background: #fff;
+  z-index: 9999;
+  display: none; /* Shuru mein band rahega */
+  flex-direction: column;
+}
 
-  .message {
-    padding: 8px 12px;
-    border-radius: 15px;
-    max-width: 80%;
-    font-size: 14px;
-    line-height: 1.4;
-  }
+/* Jab chat open ho */
+.chat-container.open {
+  display: flex;
+}
 
-  .bot-msg {
-    background: #e9ecef;
-    color: #333;
-    align-self: flex-start;
-  }
+/* Header */
+.chat-header {
+  background: #007bff;
+  color: white;
+  padding: 12px 15px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-  .user-msg {
-    background: #007bff;
-    color: white;
-    align-self: flex-end;
-  }
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
 
-  /* Questions Buttons Area */
-  .chat-questions {
-    padding: 10px;
-    border-top: 1px solid #eee;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    background: #fff;
-  }
+/* Messages Area */
+.chat-messages {
+  height: 240px;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f9f9f9;
+}
 
-  .q-btn {
-    background: #f1f8ff;
-    color: #007bff;
-    border: 1px solid #007bff;
-    border-radius: 15px;
-    padding: 6px 12px;
-    font-size: 12px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
+.message {
+  padding: 8px 12px;
+  border-radius: 15px;
+  max-width: 82%;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
 
-  .q-btn:hover {
-    background: #007bff;
-    color: white;
-  }
+.bot-msg {
+  background: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.user-msg {
+  background: #007bff;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+/* Questions Buttons Area */
+.chat-questions {
+  padding: 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #fff;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.q-btn {
+  background: #f0f7ff;
+  color: #007bff;
+  border: 1px solid #007bff;
+  border-radius: 15px;
+  padding: 6px 11px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.q-btn:hover {
+  background: #007bff;
+  color: white;
+}
 /* End of chat box */

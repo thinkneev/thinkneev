@@ -63,62 +63,61 @@ alert('Redirecting to secure payment gateway...');
 closeModal();
 }
 
-
-  // Chat Box Window Open/Close karne ka function
+// Chat Box Window Open/Close karne ka function
   // 1. Apne Sawal aur Jawab yahan likhein
-  const faqData = [
-    {
-      question: "Aapki services kya hain?",
-      answer: "Hum Web Design, Development aur SEO services provide karte hain."
-    },
-    {
-      question: "Timing kya hai?",
-      answer: "Humara office Monday se Saturday, subah 10 baje se shaam 6 baje tak khula rehta hai."
-    },
-    {
-      question: "Contact kaise karein?",
-      answer: "Aap hume support@example.com par email kar sakte hain ya +91-9876543210 par call karein."
-    },
-    {
-      question: "Pricing kya hai?",
-      answer: "Basic website ₹5,000 se shuru hoti hai. Details ke liye contact karein."
-    }
-  ];
+// Chat Box Open/Close Function
+function toggleChat() {
+  const chatContainer = document.getElementById("chatContainer");
+  chatContainer.classList.toggle("open");
+}
 
-  const chatMessages = document.getElementById("chatMessages");
-  const chatQuestions = document.getElementById("chatQuestions");
+// ThinkNeev ke Sawal aur Jawab
+const faqData = [
+  {
+    question: "Kaun-kaun se courses hain?",
+    answer: "Humare paas 3-14 saal ke bacchon ke liye Little Explorers (Ages 3-6), Young Thinkers Lab (Ages 7-10), aur Future Leaders (Ages 11-14) programs hain."
+  },
+  {
+    question: "Course ki fees kitni hai?",
+    answer: "Foundation course ₹100 se shuru hota hai. Baaki programs ₹8,499 aur ₹9,999 ke hain."
+  },
+  {
+    question: "Free Demo kaise book karein?",
+    answer: "Aap 'Contact Us' page par form bhar kar ya +91 98084 12203 par call karke Free Demo book kar sakte hain."
+  },
+  {
+    question: "Kya refund policy hai?",
+    answer: "Ji haan! Enrollment ke pehle 7 din (2 sessions tak) mein 100% no-questions-asked refund milta hai."
+  }
+];
 
-  // 2. Page load hote hi saare questions ke buttons bana dein
+const chatMessages = document.getElementById("chatMessages");
+const chatQuestions = document.getElementById("chatQuestions");
+
+// Page load hote hi buttons banayein
+if (chatQuestions) {
   faqData.forEach((item) => {
     const btn = document.createElement("button");
     btn.classList.add("q-btn");
     btn.innerText = item.question;
-    
-    // Click karne par kya hoga
     btn.onclick = () => handleQuestionClick(item.question, item.answer);
-    
     chatQuestions.appendChild(btn);
   });
+}
 
-  // 3. Click handle karne ka function
-  function handleQuestionClick(question, answer) {
-    // User ka sawal screen par dikhayein
-    addMessage(question, "user-msg");
+function handleQuestionClick(question, answer) {
+  addMessage(question, "user-msg");
+  setTimeout(() => {
+    addMessage(answer, "bot-msg");
+  }, 400);
+}
 
-    // Thoda delay dekar Bot ka jawab dikhayein (asli chat jaisa feel dene ke liye)
-    setTimeout(() => {
-      addMessage(answer, "bot-msg");
-    }, 400);
-  }
+function addMessage(text, className) {
+  const msgDiv = document.createElement("div");
+  msgDiv.classList.add("message", className);
+  msgDiv.innerText = text;
+  chatMessages.appendChild(msgDiv);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
 
-  // Message add karne aur auto-scroll karne ka function
-  function addMessage(text, className) {
-    const msgDiv = document.createElement("div");
-    msgDiv.classList.add("message", className);
-    msgDiv.innerText = text;
-    chatMessages.appendChild(msgDiv);
-
-    // Chat ko niche scroll karein taaki naya message dikhe
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
   //End of Chat Box 
