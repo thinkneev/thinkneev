@@ -74,65 +74,74 @@ closeModal();
     }
   }
 
-  // Sawal aur Jawab yahan set karein
-  const responses = {
-"hi": "Hello! How can I help you today? / Namaste! Main aapki kya madad kar sakta hoon?",
-"hello": "Hello! Welcome to our website. / Namaste! Hamari website par aapka swagat hai.",
-"namaste": "Namaste! Main aapki kya sahayata kar sakta hoon?",
-"how are you": "I am doing great! How can I assist you?",
-"kaise ho": "Main bilkul badhiya hoon! Bataiye aapki kya madad karoon?",
-"services": "We provide [your service/product]. Visit our Services page for more details.",
-"kya karte ho": "Hum [apni service/product] provide karte hain. Zyada jaankari ke liye hamara Services page dekhein.",
-"price": "Our plans/products start from ₹[amount]. Please share your requirements for an exact quote.",
-"rate": "Hamari services ke rates ₹[amount] se shuru hote hain.",
-"cost": "The starting cost is ₹[amount].",
-"kitne ka hai": "Iski shuruati keemat ₹[amount] hai. Poori jaankari ke liye apni zaroorat batayein.",
-"timing": "We are open Monday to Saturday, from 10:00 AM to 7:00 PM.",
-"samay": "Hum Somwar se Shanivar, subah 10 baje se shaam 7 baje tak uplabdh hain.",
-"open": "Our office is open from 10 AM to 7 PM (Mon-Sat).",
-"location": "Our office is located at [your city/address].",
-"address": "Hamara address hai: [apna poora address likhein].",
-"kahan hai": "Hamara office/store [apna shehar/address likhein] mein sthit hai.",
-"contact": "You can call or WhatsApp us at [your phone number].",
-"number": "Hamara contact number hai: [apna phone number].",
-"email": "You can email us at [your email ID] / Aap humein [apni email ID] par mail kar sakte hain.",
-"delivery": "Delivery takes 3 to 5 working days after order confirmation.",
-"kab milega": "Order confirm hone ke 3 se 5 working days mein delivery ho jaati hai.",
-"payment": "We accept UPI, Debit/Credit Cards, Net Banking, and Cash on Delivery (COD).",
-"cod": "Yes, Cash on Delivery (COD) is available. / Ji haan, COD uplabdh hai.",
-"thanks": "You're welcome! Let me know if you need anything else.",
-"thank you": "You're welcome! Happy to help.",
-"dhanyawad": "Aapka swagat hai! Agar koi aur sawal ho toh zaroor poochein.",
-"bye": "Goodbye! Have a great day ahead. / Alvida! Aapka din shubh ho."
-  };
-
-  function sendMessage() {
-    const inputField = document.getElementById("user-input");
-    const userText = inputField.value.trim();
-    if (!userText) return;
-
-    addMessage(userText, "user");
-    inputField.value = "";
-
-    const lowerText = userText.toLowerCase();
-    let botReply = "Maaf kijiye, mujhe yeh samajh nahi aaya. Kripya 'price', 'contact', ya 'timing' ke baare mein puchein.";
-
-    for (let key in responses) {
-      if (lowerText.includes(key)) {
-        botReply = responses[key];
-        break;
-      }
-    }
-
-    setTimeout(() => addMessage(botReply, "bot"), 400);
+  // 1. Apne Sawal aur Jawab yahan set karein
+const faqList = [
+  {
+    question: "Aap kya services dete hain?",
+    answer: "Hum [apni service/product] provide karte hain. Zyada jaankari ke liye hamara Services page dekhein."
+  },
+  {
+    question: "Price / Rate kya hai?",
+    answer: "Hamari services ke rates ₹[amount] se shuru hote hain. Poori jaankari ke liye apni zaroorat batayein."
+  },
+  {
+    question: "Office timing kya hai?",
+    answer: "Hum Somwar se Shanivar, subah 10 baje se shaam 7 baje tak uplabdh hain."
+  },
+  {
+    question: "Aapka Address kahan hai?",
+    answer: "Hamara office/store [apna poora address likhein] mein sthit hai."
+  },
+  {
+    question: "Contact Number & Email",
+    answer: "Call/WhatsApp: [your phone number] | Email: [your email ID]"
+  },
+  {
+    question: "Delivery kitne din mein hoti hai?",
+    answer: "Order confirm hone ke 3 se 5 working days mein delivery ho jaati hai."
+  },
+  {
+    question: "Payment options aur COD?",
+    answer: "Ji haan, Cash on Delivery (COD) ke sath UPI, Cards, aur Net Banking bhi uplabdh hai."
   }
+];
 
-  function addMessage(text, sender) {
-    const chatBox = document.getElementById("chat-box");
-    const msgDiv = document.createElement("div");
-    msgDiv.className = "msg " + sender;
-    msgDiv.innerText = text;
-    chatBox.appendChild(msgDiv);
-    chatBox.scrollTop = chatBox.scrollHeight;
+// Chat box open/close karne ke liye
+function toggleChat() {
+  const chatContainer = document.getElementById("chat-container");
+  if (chatContainer.style.display === "flex") {
+    chatContainer.style.display = "none";
+  } else {
+    chatContainer.style.display = "flex";
   }
-//End of chat box
+}
+
+// Page load hote hi saare question buttons bana dein
+window.addEventListener("DOMContentLoaded", () => {
+  const questionsArea = document.getElementById("questions-area");
+  
+  faqList.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.className = "q-btn";
+    btn.innerText = item.question;
+    btn.onclick = () => selectQuestion(item.question, item.answer);
+    questionsArea.appendChild(btn);
+  });
+});
+
+// Sawal click hone par chat mein dikhane ka logic
+function selectQuestion(question, answer) {
+  addMessage(question, "user");
+  setTimeout(() => {
+    addMessage(answer, "bot");
+  }, 400);
+}
+
+function addMessage(text, sender) {
+  const chatBox = document.getElementById("chat-box");
+  const msgDiv = document.createElement("div");
+  msgDiv.className = "msg " + sender;
+  msgDiv.innerText = text;
+  chatBox.appendChild(msgDiv);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
