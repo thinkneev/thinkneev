@@ -361,16 +361,37 @@
 <!-- Whatsapp-->
 
 <!-- WhatsApp Floating Button -->
-<div class="whatsapp-float" id="whatsappBtn" title="Chat on WhatsApp">
-  <!-- WhatsApp SVG Icon -->
-<!-- Floating WhatsApp Button HTML -->
-<a href="https://wa.me" target="_blank" class="whatsapp-btn">
-  <img src="https://wikimedia.org" alt="WhatsApp">
-  <span>Chat on WhatsApp</span>
-</a>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="avatar">ME</div>
+        <strong>Chats</strong>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search or start new chat" />
+      </div>
+      <div class="chat-list" id="chatList"></div>
+    </div>
 
+    <!-- Right Chat Area -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="avatar" id="activeAvatar">R</div>
+        <div class="chat-header-info">
+          <h4 id="activeName">Rahul Sharma</h4>
+          <span id="activeStatus">online</span>
+        </div>
+      </div>
 
-</div>
+      <div class="messages-container" id="messagesContainer"></div>
+
+      <form class="chat-input-area" id="messageForm">
+        <input type="text" id="messageInput" placeholder="Type a message" autocomplete="off" required />
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </div>
+  </div>
 
 <!-- Whatsapp icon ends -->
 
