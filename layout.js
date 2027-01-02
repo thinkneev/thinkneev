@@ -554,4 +554,71 @@ function addMessage(text, className) {
 
 renderQuestions(faqData);
 
-  //End of Chat Box 
+//End of Chat Box 
+
+//Whatsapp chat box js
+// 1. Apna WhatsApp Number (Country code ke saath, bina '+' ya space ke)
+const whatsappNumber = "919876543210"; 
+const defaultMessage = "Hello! Mujhe aapki website ke baare mein kuch jaankari chahiye.";
+
+// WhatsApp URL set karna
+const whatsappLink = document.getElementById("whatsappLink");
+whatsappLink.href = `https://wa.me{whatsappNumber}?text=${encodeURIComponent(defaultMessage)}`;
+
+// 2. Chatbox Open/Close Toggle
+const chatToggleBtn = document.getElementById("chatToggleBtn");
+const chatContainer = document.getElementById("chatContainer");
+const closeChatBtn = document.getElementById("closeChatBtn");
+
+chatToggleBtn.addEventListener("click", () => {
+  chatContainer.style.display = chatContainer.style.display === "block" ? "none" : "block";
+});
+
+closeChatBtn.addEventListener("click", () => {
+  chatContainer.style.display = "none";
+});
+
+// 3. FAQ Questions & Answers
+const faqData = [
+  {
+    question: "Aapki timing kya hai?",
+    answer: "Hamari service subah 10 baje se shaam 7 baje tak khuli rehti hai."
+  },
+  {
+    question: "Pricing/Fees kitni hai?",
+    answer: "Hamare basic plans ₹499 se shuru hote hain."
+  },
+  {
+    question: "Kya home delivery available hai?",
+    answer: "Ji haan, pure India mein free delivery available hai."
+  }
+];
+
+const chatBody = document.getElementById("chatBody");
+const questionButtons = document.getElementById("questionButtons");
+
+faqData.forEach((item) => {
+  const btn = document.createElement("button");
+  btn.classList.add("q-btn");
+  btn.innerText = item.question;
+
+  btn.addEventListener("click", () => {
+    const userDiv = document.createElement("div");
+    userDiv.classList.add("user-msg");
+    userDiv.innerText = item.question;
+    chatBody.appendChild(userDiv);
+
+    setTimeout(() => {
+      const botDiv = document.createElement("div");
+      botDiv.classList.add("bot-msg");
+      botDiv.innerText = item.answer;
+      chatBody.appendChild(botDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }, 300);
+  });
+
+  questionButtons.appendChild(btn);
+});
+
+
+//Whatsapp chat box end 
