@@ -557,5 +557,15 @@ renderQuestions(faqData);
 //End of Chat Box 
 
 //Whatsapp chat box js
+function openWhatsApp(messageText) {
+  // Apna WhatsApp number yahan daalein (India ke liye 91 ke saath)
+  const phoneNumber = "919808412203"; 
+  
+  const encodedMessage = encodeURIComponent(messageText);
+  const whatsappURL = `https://wa.me{phoneNumber}?text=${encodedMessage}`;
+  
+  // Naye tab mein WhatsApp kholega
+  window.open(whatsappURL, "_blank");
+}
 
 //Whatsapp chat box end 

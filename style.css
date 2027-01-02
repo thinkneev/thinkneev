@@ -755,6 +755,58 @@ color: var(--text-muted);
 
 
 /*Whatsapp chat css*/
+.wa-addon-container {
+  padding: 10px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+  font-family: sans-serif;
+}
+
+.wa-addon-title {
+  font-size: 12px;
+  color: #555;
+  margin: 0 0 8px 0;
+}
+
+.wa-quick-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.wa-quick-questions button {
+  background-color: #ffffff;
+  border: 1px solid #25D366;
+  color: #128C7E;
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.wa-quick-questions button:hover {
+  background-color: #25D366;
+  color: #ffffff;
+}
+
+.wa-direct-btn {
+  width: 100%;
+  background-color: #25D366;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wa-direct-btn:hover {
+  background-color: #1ebe57;
+}
 
 
 /*Whatsapp chat css end*/
