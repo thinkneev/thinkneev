@@ -578,7 +578,7 @@ color: var(--text-muted);
 }
 
 
-  /* Chat Box: Bottom-Right Floating Button */
+/* Chat Box: Bottom-Right Floating Button */
 /* Floating Chat Icon (Bottom Right) */
 #chat-toggle-btn {
   position: fixed;
@@ -758,7 +758,7 @@ color: var(--text-muted);
     .whatsapp-container {
         position: fixed;
         bottom: 80px;
-        right: 22px;
+        right: 20px;
         display: flex;
         align-items: center;
         cursor: pointer;
