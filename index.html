@@ -360,16 +360,16 @@
 <button id="chat-toggle-btn" onclick="toggleChat()">💬</button>
 
 <!-- Chat Window -->
-<div id="chat-container">
-  <div id="chat-header">
-    <span>Help Desk</span>
-    <button id="close-btn" onclick="toggleChat()">✖</button>
+<div class="chat-container">
+  <div class="chat-header">Help & Support</div>
+  
+  <!-- Jahan messages dikhenge -->
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot-message">Namaste! Neeche diye gaye sawaalon par click karein:</div>
   </div>
-  <div id="chat-box">
-    <div class="msg bot">Namaste! Niche diye gaye sawalon par click karein:</div>
-  </div>
-  <!-- Typing area ki jagah ab yahan buttons aayenge -->
-  <div id="questions-area"></div>
+
+  <!-- Clickable Questions -->
+  <div class="question-buttons" id="questionButtons"></div>
 </div>
 <!-- End Of Floating Chat Box -->
 

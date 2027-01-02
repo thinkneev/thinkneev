@@ -107,41 +107,59 @@ const faqList = [
 ];
 
 // Chat box open/close karne ke liye
-function toggleChat() {
-  const chatContainer = document.getElementById("chat-container");
-  if (chatContainer.style.display === "flex") {
-    chatContainer.style.display = "none";
-  } else {
-    chatContainer.style.display = "flex";
-  }
-}
+ // 1. Apne sawaal aur jawaab yahan add karein
+  const faqData = [
+    {
+      question: "Aapki services kya hain?",
+      answer: "Hum web design, app development aur digital marketing ki services dete hain."
+    },
+    {
+      question: "Contact kaise karein?",
+      answer: "Aap humein contact@example.com par email kar sakte hain ya +91-9876543210 par call karein."
+    },
+    {
+      question: "Office timing kya hai?",
+      answer: "Humara office Monday se Saturday, subah 10 baje se shaam 6 baje tak khula rehta hai."
+    },
+    {
+      question: "Pricing kitni hai?",
+      answer: "Basic website Rs. 5,000 se shuru hoti hai. Detailed quote ke liye humein call karein."
+    }
+  ];
 
-// Page load hote hi saare question buttons bana dein
-window.addEventListener("DOMContentLoaded", () => {
-  const questionsArea = document.getElementById("questions-area");
-  
-  faqList.forEach((item) => {
+  const chatMessages = document.getElementById("chatMessages");
+  const questionButtons = document.getElementById("questionButtons");
+
+  // 2. Har sawaal ke liye button banana
+  faqData.forEach((item) => {
     const btn = document.createElement("button");
     btn.className = "q-btn";
     btn.innerText = item.question;
-    btn.onclick = () => selectQuestion(item.question, item.answer);
-    questionsArea.appendChild(btn);
+    
+    // Jab user button par click kare
+    btn.onclick = () => handleQuestionClick(item.question, item.answer);
+    
+    questionButtons.appendChild(btn);
   });
-});
 
-// Sawal click hone par chat mein dikhane ka logic
-function selectQuestion(question, answer) {
-  addMessage(question, "user");
-  setTimeout(() => {
-    addMessage(answer, "bot");
-  }, 400);
-}
+  // 3. Click hone par message dikhane ka function
+  function handleQuestionClick(question, answer) {
+    // User ka sawaal chat mein add karein
+    addMessage(question, "user-message");
 
-function addMessage(text, sender) {
-  const chatBox = document.getElementById("chat-box");
-  const msgDiv = document.createElement("div");
-  msgDiv.className = "msg " + sender;
-  msgDiv.innerText = text;
-  chatBox.appendChild(msgDiv);
-  chatBox.scrollTop = chatBox.scrollHeight;
-}
+    // Thode delay ke baad Bot ka jawaal dikhayein (asli chat jaisa feel dene ke liye)
+    setTimeout(() => {
+      addMessage(answer, "bot-message");
+    }, 400);
+  }
+
+  function addMessage(text, className) {
+    const msgDiv = document.createElement("div");
+    msgDiv.className = `message ${className}`;
+    msgDiv.innerText = text;
+    chatMessages.appendChild(msgDiv);
+
+    // Chat ko automatically neeche scroll karein
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  //End of Chat Box 
